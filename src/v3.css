@@ -1,0 +1,807 @@
+#orbit .L::before {
+  background-image: url('./assets/forja.webp');
+}
+#orbit .B::before {
+  background-image: url('./assets/boveda.webp');
+}
+body[data-view='game'] #mix {
+  display: none;
+}
+#overlay {
+  align-items: safe center;
+}
+#dialog:focus {
+  outline: none;
+}
+#dialog button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+#dialog button:disabled:active {
+  transform: none !important;
+}
+#wallet,
+#rival,
+#fusion {
+  position: absolute;
+  font-size: clamp(17px, 2.4vh, 30px);
+  letter-spacing: 0.04em;
+}
+#wallet {
+  left: max(env(safe-area-inset-left), 2.25vw);
+  top: calc(max(env(safe-area-inset-top), 2.6vh) + clamp(43px, 7.2vh, 105px));
+  color: #ffe164;
+}
+#rival {
+  left: 50%;
+  top: 12%;
+  color: #ff95dd;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#fusion {
+  bottom: 1.55vh;
+  left: 50%;
+  width: 44%;
+  text-align: center;
+  transform: translateX(-50%);
+  color: #92f4ff;
+  font-size: clamp(15px, 2.16vh, 25px);
+}
+#powerups {
+  bottom: 5vh;
+}
+#dialog[data-panel='map'],
+#dialog[data-panel='hangar'],
+#dialog[data-panel='upgrade'] {
+  padding: clamp(20px, 3.8vh, 38px) clamp(20px, 2.5vw, 36px);
+}
+.star-map {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+.star-map button,
+.fleet-grid button,
+.store-actions button,
+.special button,
+.sliders {
+  border: 2px solid #676dad;
+  box-shadow: inset 0 -4px #181946;
+  background: #0d1035;
+  border-radius: 5px;
+}
+.star-map button {
+  padding: 12px 6px 14px;
+  min-height: 84px;
+  font-size: clamp(19px, 2.1vw, 27px);
+  color: #fff;
+}
+.star-map button span {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0.34em 0.41em;
+  color: var(--star);
+  font-size: 21px;
+}
+.star-map button:enabled {
+  border-color: var(--star);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--star) 20%, #121637), #10133c 80%);
+}
+#dialog .map-tip {
+  font-size: 14px;
+  color: #c3c9f4;
+  margin-bottom: 0;
+}
+.star-map button:enabled:hover,
+.store-actions button:enabled:hover,
+.special button:enabled:hover,
+.fleet-grid button:hover {
+  filter: brightness(1.38);
+  border-color: #fff;
+}
+.hangar-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 26px;
+  margin-top: 20px;
+}
+.hangar-options {
+  border-left: 2px solid #494d83;
+  padding-left: 28px;
+}
+.fleet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 12px auto;
+}
+.fleet-grid button {
+  display: flex;
+  gap: 0.45em;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+  padding: 8px 0 10px;
+}
+.fleet-grid button[aria-pressed='true'] {
+  color: var(--cyan);
+  border-color: currentColor;
+  background: #26375f;
+}
+.fleet-grid .icon {
+  font-size: 0.77em;
+}
+#dialog :is(#goal, #description, #ability) {
+  font-size: 15px;
+  line-height: 1.24;
+}
+#dialog #goal {
+  color: #a7efff;
+  min-height: 2.55em;
+}
+#dialog #description {
+  min-height: 2.55em;
+}
+#dialog #ability {
+  min-height: 3.72em;
+}
+#dialog #bay {
+  height: clamp(140px, 25vh, 234px);
+}
+.sliders {
+  text-align: left;
+  padding: 22px;
+  margin: 22px 0;
+}
+.sliders output {
+  float: right;
+  color: var(--gold);
+}
+.sliders label {
+  display: block;
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.sliders label + label {
+  margin-top: 20px;
+}
+.sliders input {
+  display: block;
+  width: 100%;
+  accent-color: var(--cyan);
+  margin: 10px 0 0;
+  cursor: pointer;
+  touch-action: none;
+}
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.credit .icon {
+  height: 0.78em;
+  width: 0.78em;
+}
+.store-head {
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  gap: 14px;
+  align-items: center;
+}
+.store-head .eyebrow {
+  font-size: clamp(18px, 2.65vh, 28px);
+}
+.store-head h2 {
+  font-size: clamp(34px, 5.75vh, 56px);
+}
+#dialog .store-head p {
+  font-size: 14px;
+  margin: 0.65em 0 0;
+  line-height: 1.25;
+}
+#dialog #upgrade-bay {
+  display: block;
+  width: 100%;
+  height: 100px;
+  margin: auto;
+}
+.funds {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+}
+.funds span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.funds span:last-child .icon {
+  width: 18px;
+}
+#dialog #choices {
+  margin: 22px 0 0;
+  gap: 14px;
+}
+#dialog #choices .option {
+  padding: 14px 12px 16px;
+  box-shadow:
+    0 0 0 2px var(--tint),
+    inset 0 -4px color-mix(in srgb, var(--tint) 40%, #101236);
+  color: var(--tint);
+  gap: 9px;
+  font-size: 26px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--tint) 14%, #181740), #090a2d 56%);
+  transition: transform 0.12s;
+}
+#dialog #choices .option:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.25);
+}
+#dialog #choices .icon {
+  color: inherit;
+  font-size: 35px;
+}
+#dialog #choices b {
+  color: white;
+  letter-spacing: 0.02em;
+}
+#dialog #choices .tier,
+.combo-tag,
+.free {
+  font-size: 18px;
+  letter-spacing: 0.055em;
+}
+#dialog #choices .hint,
+.special .hint {
+  font-size: 14px;
+  line-height: 1.28;
+}
+.combo-tag {
+  color: var(--gold);
+  font-size: 16px;
+}
+.free {
+  margin-top: auto;
+  color: #7bfdee;
+  padding-top: 4px;
+}
+.store-title {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin: 22px 0 12px;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  font-size: 22px;
+  color: #b9c5ff;
+}
+.store-title:before,
+.store-title:after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #515890;
+}
+.store-actions,
+.special {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+.store-actions button,
+.special button {
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 14px;
+}
+.store-actions button {
+  flex: 1;
+}
+.store-actions button > .icon {
+  font-size: 0.8em;
+}
+.special {
+  padding: 12px 14px;
+  margin-top: 10px;
+  align-items: center;
+  border: 1px solid #4f5689;
+  border-radius: 4px;
+  background: #1a1e47;
+  text-align: left;
+  color: var(--tint);
+}
+.special b,
+.special .hint {
+  display: block;
+}
+.special b {
+  text-transform: uppercase;
+  font-size: 22px;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.special .hint {
+  text-wrap: pretty;
+}
+.special > div > .icon {
+  font-size: 30px;
+}
+.special button {
+  margin-left: auto;
+  background: #292b62;
+  color: white;
+}
+.sold,
+.save-state {
+  color: var(--cyan);
+  font-size: 19px;
+}
+.sold {
+  margin-top: 16px;
+}
+.inventory {
+  display: flex;
+  gap: 4px 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 19px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  max-height: 14vh;
+  overflow: auto;
+}
+@media (max-width: 850px) {
+  .star-map {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .star-map button {
+    min-height: 60px;
+    font-size: 20px;
+  }
+  .star-map button span {
+    font-size: 17px;
+  }
+  #dialog .store-head {
+    grid-template-columns: 74px 1fr 82px;
+    gap: 5px;
+  }
+  #dialog #upgrade-bay {
+    height: 84px;
+  }
+  #dialog #choices .option {
+    font-size: 23px;
+  }
+  .hangar-layout {
+    gap: 12px;
+  }
+  .hangar-options {
+    padding-left: 12px;
+  }
+  .fleet-grid button {
+    font-size: 20px;
+  }
+  #dialog #loadout .option {
+    font-size: 18px;
+  }
+  .funds {
+    font-size: 20px;
+  }
+}
+@media (max-width: 720px) {
+  #wallet {
+    top: calc(max(env(safe-area-inset-top), 2.6vh) + 52px);
+    left: 3.5vw;
+    font-size: 15px;
+  }
+  #fusion {
+    font-size: 14px;
+    bottom: 1vh;
+    width: 90%;
+  }
+  #powerups {
+    bottom: 14.5vh;
+  }
+  #rival {
+    font-size: 16px;
+  }
+  #dialog[data-panel='upgrade'],
+  #dialog[data-panel='hangar'],
+  #dialog[data-panel='map'] {
+    padding: 22px 15px;
+  }
+  .star-map {
+    gap: 7px;
+    margin: 16px 0;
+  }
+  .star-map button {
+    padding: 9px 2px 11px;
+    font-size: clamp(15px, 4.7vw, 22px);
+  }
+  .star-map button span {
+    margin-bottom: 5px;
+    font-size: 15px;
+  }
+  .hangar-layout {
+    display: block;
+    margin-top: 6px;
+  }
+  .hangar-options {
+    border: 0;
+    padding: 0;
+  }
+  .hangar-options > .legend {
+    display: none;
+  }
+  #dialog #bay {
+    height: 126px;
+  }
+  #dialog #paint {
+    margin: 14px auto;
+  }
+  #dialog #ability,
+  #dialog #description,
+  #dialog #goal {
+    font-size: 14px;
+    min-height: 0;
+    margin: 8px auto;
+  }
+  .fleet-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .fleet-grid button {
+    font-size: 17px;
+    padding: 8px 0 9px;
+  }
+  #dialog #loadout {
+    gap: 8px;
+  }
+  #dialog #loadout .option {
+    padding: 8px 0 10px;
+  }
+  #dialog #choices {
+    margin-top: 12px;
+    gap: 10px;
+  }
+  #dialog #choices .option {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    grid-template-rows: auto auto auto;
+    gap: 3px 8px;
+    padding: 10px 9px 12px;
+    font-size: 22px;
+    align-items: center;
+  }
+  #dialog #choices .tier {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 15px;
+  }
+  #dialog #choices .icon {
+    grid-column: 1;
+    grid-row: 1/4;
+    justify-self: center;
+    font-size: 28px;
+  }
+  #dialog #choices b {
+    grid-column: 2/-1;
+    grid-row: 2;
+  }
+  #dialog #choices .hint {
+    grid-column: 2/-1;
+    grid-row: 3;
+    font-size: 13px;
+  }
+  #dialog #choices .free {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 14px;
+    padding-top: 0;
+  }
+  #dialog #choices .combo-tag {
+    grid-column: 2/-1;
+    grid-row: 4;
+    font-size: 14px;
+  }
+  .store-title {
+    margin: 16px 0 8px;
+    font-size: 19px;
+  }
+  .special {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 9px;
+    gap: 8px;
+  }
+  .special > div:first-child,
+  .store-actions button > .icon {
+    display: none;
+  }
+  .special b {
+    font-size: 20px;
+  }
+  .special button,
+  .store-actions button {
+    width: 100%;
+    font-size: 19px;
+    gap: 7px;
+    padding: 8px 3px;
+  }
+  #dialog .store-head p {
+    font-size: 13px;
+  }
+  #dialog .store-head {
+    grid-template-columns: 1fr 70px;
+    text-align: left;
+  }
+  #dialog .store-head h2 {
+    font-size: 27px;
+  }
+  #dialog .store-head .eyebrow {
+    font-size: 16px;
+  }
+  #dialog #upgrade-bay {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  #best {
+    gap: 6px;
+    padding: 4px;
+  }
+  #controls {
+    gap: 8px;
+  }
+  .tool {
+    --d: 34px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #powerups {
+    bottom: 4.5vh;
+  }
+  #fusion {
+    font-size: 12px;
+    bottom: 0.5vh;
+  }
+}
+
+#contract {
+  position: absolute;
+  left: max(env(safe-area-inset-left), 2.25vw);
+  top: calc(max(env(safe-area-inset-top), 2.6vh) + clamp(63px, 10.15vh, 143px));
+  font-size: clamp(16px, 2.1vh, 28px);
+  color: #abbbff;
+  letter-spacing: 0.04em;
+}
+#boss-hp.protected {
+  background: #45eaff;
+}
+#dialog .result-line {
+  font-size: 18px;
+  color: #ccd4ff;
+  margin: 0 auto 10px;
+  letter-spacing: 0.03em;
+}
+#dialog .store-title {
+  margin: 18px 0 6px;
+}
+#dialog[data-panel='guide'] {
+  width: min(920px, 94vw);
+  padding: 26px;
+}
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 20px auto;
+}
+.tabs button {
+  border: 2px solid #525b93;
+  padding: 9px 16px 10px;
+  border-radius: 4px;
+  color: #bdc6ff;
+  background: #151641;
+  font-size: 23px;
+}
+.tabs button[aria-pressed='true'] {
+  color: #10173a;
+  background: var(--cyan);
+  border-color: #b1f8ff;
+  box-shadow: inset 0 -4px #46abeb;
+}
+.tabs button:hover {
+  border-color: white;
+}
+.entries {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  overflow: auto;
+  max-height: min(56dvh, 550px);
+  text-align: left;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding-right: 4px;
+  scrollbar-color: #6671b9 #121533;
+}
+.entries article {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: center;
+  gap: 14px;
+  background: #090e32bd;
+  padding: 12px;
+  border: 1px solid #42487d;
+  border-radius: 6px;
+  color: #cfd6fc;
+  font: 500 14px/1.26 var(--body);
+  min-height: 88px;
+}
+.entries svg {
+  color: var(--ink2, var(--cyan));
+  width: 42px;
+  height: 42px;
+  image-rendering: pixelated;
+}
+.entries b,
+.entries small {
+  display: block;
+  color: var(--ink2, var(--cyan));
+  font: 23px/0.95 var(--pixel);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.entries small {
+  font-size: 16px;
+  color: #d5c4ff;
+}
+#dialog p.guide-foot {
+  font-size: 14px;
+  margin: 15px 0 0;
+}
+#dialog .mission {
+  font-size: 21px;
+  color: var(--gold);
+  line-height: 1.04;
+  margin-bottom: 10px;
+}
+#dialog[data-panel='pause'] .stack {
+  margin-top: 14px;
+  gap: 11px;
+}
+#dialog[data-panel='pause'] .button {
+  min-height: clamp(38px, 6.1vh, 58px);
+  font-size: clamp(21px, 3.8vh, 30px);
+}
+#dialog[data-panel='pause'] p {
+  font-size: 15px;
+}
+#dialog[data-panel='pause'] {
+  padding-block: 26px;
+}
+.fleet-grid button:last-child {
+  grid-column: 1/-1;
+}
+@media (max-width: 850px) {
+  .entries {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tabs button {
+    padding-inline: 10px;
+    font-size: 20px;
+  }
+  #contract {
+    font-size: 15px;
+  }
+}
+@media (max-width: 720px) {
+  #dialog[data-panel='guide'] {
+    padding: 22px 14px;
+  }
+  .entries {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .entries article {
+    min-height: 71px;
+  }
+  .tabs {
+    gap: 4px;
+  }
+  .tabs button {
+    font-size: clamp(14px, 4.35vw, 19px);
+    padding: 8px 3px;
+    letter-spacing: 0;
+    flex: 1;
+  }
+  #contract {
+    left: 3.5vw;
+    top: calc(max(env(safe-area-inset-top), 2.6vh) + 70px);
+    font-size: 14px;
+  }
+  #wallet {
+    top: calc(max(env(safe-area-inset-top), 2.6vh) + 51px);
+  }
+  #dialog .result-line {
+    font-size: 16px;
+  }
+  .fleet-grid button:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 480px) {
+  #lives {
+    font-size: 11px;
+    gap: 1px;
+  }
+  #combo {
+    top: calc(100% + 6px);
+  }
+  #dialog .store-head h2 {
+    font-size: 25px;
+  }
+}
+@media (max-height: 500px) {
+  #contract {
+    font-size: 14px;
+    top: 20vh;
+  }
+  #wallet {
+    top: 15vh;
+    font-size: 15px;
+  }
+}
+
+.active-combos {
+  color: var(--gold);
+  font-size: 18px;
+  margin: 6px auto 10px;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 720px) {
+  #powerups {
+    top: calc(max(env(safe-area-inset-top), 2.6vh) + 52px);
+    right: 4vw;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    font-size: 16px;
+    width: 24vw;
+    text-align: right;
+    white-space: normal;
+  }
+  #fusion {
+    font-size: 0;
+    bottom: max(0.9vh, env(safe-area-inset-bottom));
+  }
+  #fusion::after {
+    content: attr(data-short);
+    font-size: 15px;
+  }
+}
+@media (max-height: 500px) {
+  #fusion {
+    font-size: 0;
+  }
+  #fusion::after {
+    content: attr(data-short);
+    font-size: 13px;
+  }
+}
+@media (min-width: 851px) and (min-height: 725px) {
+  .entries {
+    max-height: min(62dvh, 556px);
+  }
+}

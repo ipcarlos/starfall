@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="44" viewBox="0 0 204 44" role="img" aria-label="Descargar juego">
+  <defs>
+    <linearGradient id="plate"><stop stop-color="#ffe383"/><stop offset="1" stop-color="#ff9815"/></linearGradient>
+  </defs>
+  <path d="M10 1H203V34L194 43H1V10Z" fill="url(#plate)" stroke="#ffb52e" stroke-width="1.5"/>
+  <g transform="translate(16 10)" fill="none" stroke="#101b38" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></g>
+  <text x="49" y="27" textLength="139" lengthAdjust="spacingAndGlyphs" font-family="Verdana,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing=".65" fill="#101b38">DESCARGAR JUEGO</text>
+</svg>

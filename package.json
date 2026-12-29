@@ -1,0 +1,32 @@
+{
+  "name": "starfall-arcade",
+  "version": "4.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/release.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "node --experimental-strip-types tests/replay.mjs && node tests/mobile.mjs",
+    "test:aurora": "node --experimental-strip-types tests/aurora.mjs",
+    "test:screens": "node --experimental-strip-types tests/screens.mjs",
+    "format": "prettier --write src tests scripts index.html vite.config.ts tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/chakra-petch": "^6.0.1",
+    "@fontsource/jersey-10": "^6.0.0",
+    "@fontsource/press-start-2p": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.9.10",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

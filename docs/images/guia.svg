@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="44" viewBox="0 0 180 44" role="img" aria-label="Guía de vuelo">
+  <defs>
+    <linearGradient id="plate"><stop stop-color="#103655"/><stop offset="1" stop-color="#091a35"/></linearGradient>
+  </defs>
+  <path d="M10 1H179V34L170 43H1V10Z" fill="url(#plate)" stroke="#47bddf" stroke-width="1.5"/>
+  <g transform="translate(16 10)" fill="none" stroke="#7ceffa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15"/></g>
+  <text x="49" y="27" textLength="114" lengthAdjust="spacingAndGlyphs" font-family="Verdana,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing=".65" fill="#d7faff">GUÍA DE VUELO</text>
+</svg>

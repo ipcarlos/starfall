@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030421" />
+    <meta
+      name="description"
+      content="Pilota el caza Nova en quince sectores de acción arcade. Mejora tu nave y derrota a la flota de invasores."
+    />
+    <title>Starfall 4 · Escuadrón Aurora</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffcb36' d='M7 0h2v5h2v2h5v2h-5v2H9v5H7v-5H5V9H0V7h5V5h2z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body data-view="menu">
+    <div id="cover" aria-hidden="true"></div>
+    <div id="orbit-shadow"></div>
+    <div id="stars" aria-hidden="true"></div>
+    <div id="orbit" aria-hidden="true"></div>
+    <canvas id="flight" aria-label="Zona de vuelo"></canvas>
+    <canvas id="flyby" aria-hidden="true"></canvas>
+    <button id="cinema" aria-label="Vista de vuelo" title="Vista de vuelo (C)">
+      <i data-nav="camera"></i><span>Vista de vuelo</span><kbd>C</kbd>
+    </button>
+    <div id="view-hint" hidden>Impulso · Espacio</div>
+    <main>
+      <div id="best">
+        <i data-icon="trophy"></i>
+        <div><span>Récord</span><strong id="record">000000</strong></div>
+      </div>
+      <nav id="controls" aria-label="Opciones de juego">
+        <button class="tool" id="mix" aria-label="Mezclador de audio" title="Mezclador de audio">
+          <i data-icon="mix"></i>
+        </button>
+        <button class="tool" id="sound" aria-label="Silenciar" title="Silenciar (M)">
+          <i data-icon="sound"></i>
+        </button>
+        <button class="tool" id="full" aria-label="Pantalla completa" title="Pantalla completa (F)">
+          <i data-icon="expand"></i>
+        </button>
+        <button class="tool" id="pause" aria-label="Pausa" title="Pausa (Esc)">
+          <i data-icon="pause"></i>
+        </button>
+      </nav>
+      <section id="menu" aria-label="Menú principal">
+        <h1><img src="/src/assets/vector.svg" alt="Starfall" draggable="false" /></h1>
+        <div id="aurora">Escuadrón Aurora</div>
+        <div class="stack">
+          <button id="play" class="button gold"><i data-icon="play"></i>Jugar</button>
+          <button id="daily" class="button">
+            <i data-nav="timer"></i>Reto diario <small>90 s</small>
+          </button>
+          <button id="chapter" class="button"><i data-icon="skip"></i>Sectores</button>
+          <button id="hangar" class="button"><i data-icon="hangar"></i>Hangar</button>
+          <button id="help" class="button"><i data-icon="pad"></i>Cómo jugar</button>
+        </div>
+      </section>
+      <section id="hud" aria-label="Panel de vuelo">
+        <div id="stats">
+          <div id="lives"></div>
+          <div class="points"><b id="score">000000</b> <span id="combo"></span></div>
+        </div>
+        <div id="wallet"></div>
+        <div id="contract"></div>
+        <div id="location">
+          <div id="sector"></div>
+          <div id="wave"></div>
+          <div id="route-meter"><div id="route-fill"></div></div>
+          <div id="boss-meter" hidden><div id="boss-hp"></div></div>
+        </div>
+        <div id="dock">
+          <div class="weapon-side">
+            <div class="readout"><span id="ship-level"></span> <b id="weapon-name"></b></div>
+            <div id="arsenal" class="row"></div>
+          </div>
+          <div class="abilities">
+            <div class="dash-side">
+              <div class="readout" id="dash-info">Listo</div>
+              <button
+                id="dash"
+                class="charge"
+                aria-label="Salto de fase"
+                title="Salto (Mayús, X o clic derecho)"
+              >
+                <span id="jump-charge"></span><i data-icon="skip"></i>Salto<kbd>Mayús</kbd>
+              </button>
+            </div>
+            <div class="nova-side">
+              <div class="readout" id="nova-info"></div>
+              <button id="nova" class="charge" aria-label="Activar nova" title="Nova (Espacio)">
+                <span id="energy"></span><i data-icon="nova"></i>Nova<kbd>Espacio</kbd>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="sos" hidden></div>
+        <div id="radio" aria-live="polite" hidden>
+          <i class="pilot"></i>
+          <div><b id="call"></b><span id="message"></span></div>
+        </div>
+        <div id="fusion"></div>
+        <div id="rival"></div>
+        <div id="powerups"></div>
+        <div id="banner" aria-live="polite"></div>
+        <div id="toast"></div>
+        <div id="damage"></div>
+      </section>
+      <div id="overlay" hidden>
+        <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section>
+      </div>
+    </main>
+    <noscript>Activa JavaScript para jugar a Starfall.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

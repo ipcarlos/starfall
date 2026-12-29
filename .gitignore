@@ -1,0 +1,10 @@
+node_modules/
+.studio/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+Starfall-proyecto.zip
+Starfall-vuelo.mp4
