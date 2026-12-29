@@ -2,6 +2,15 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 // Preserve dependency attributions in the portable file as well as the web build.
 const file = 'dist/index.html'
+const imagery = [
+  'Texturas de la Tierra · NASA Earth Observatory',
+  'Blue Marble: Next Generation · Reto Stöckli, NASA Earth Observatory (julio de 2004)',
+  'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/',
+  'The Blue Marble · Reto Stöckli y Robert Simmon, NASA Earth Observatory (nubes, 2002)',
+  'https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/',
+  'Black Marble 2016 · NASA Earth Observatory (luces nocturnas)',
+  'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/',
+].join('\n')
 const licenses = [
   'three',
   '@fontsource/jersey-10',
@@ -20,7 +29,7 @@ if (/(?:src|href)="(?:\.\/|https?:|\/src\/)/.test(compiled)) {
 }
 const html = compiled.replace(
   '</body>',
-  () => '<template id="licencias"><pre>' + licenses + '</pre></template></body>',
+  () => '<template id="licencias"><pre>' + imagery + '\n\n' + licenses + '</pre></template></body>',
 )
 writeFileSync(file, html)
 writeFileSync('Starfall.html', html)

@@ -1,4 +1,4 @@
-# Starfall 4.0 · Escuadrón Aurora
+# Starfall 4.1 · Escuadrón Aurora
 
 Abre [Starfall.html](Starfall.html) en un navegador de escritorio. El archivo incluye todo lo necesario para jugar sin conexión. Para alojar el juego en la web, publica la copia que genera la compilación en `dist/index.html`.
 
@@ -10,6 +10,12 @@ Abre [Starfall.html](Starfall.html) en un navegador de escritorio. El archivo in
 - **Sectores** o **Nueva partida** abre el mapa. Los sectores 1, 6 y 10 están disponibles desde el principio. Al completar un sector se desbloquea el siguiente. Entrar desde un atajo equipa módulos adecuados al nivel y empieza con cero puntos.
 - **Hangar** permite cambiar de nave, pintura y arma inicial para una partida nueva. Las flechas muestran las evoluciones de la nave.
 - **Cómo jugar** y **Pausa** dan acceso a la guía ilustrada de enemigos, mejoras, fusiones y peligros.
+
+## La batalla de la portada
+
+Fíjate en las luces de las ciudades durante el eclipse, unos diez segundos después de abrir el juego. En las dos primeras pasadas, las escoltas persiguen a los invasores. En la tercera atacan desde ambos lados. El primer caza rompe el escudo del líder y el segundo destruye la nave.
+
+La animación se detiene al salir del menú. El modo de movimiento reducido del sistema muestra una escena fija. Los combates de la portada son silenciosos y no afectan a la partida.
 
 ## Controles
 
@@ -121,7 +127,7 @@ npm run preview
 
 La compilación genera dos copias idénticas, `dist/index.html` para alojamiento estático y `Starfall.html` para jugar directamente. Las licencias de Three.js y de las tipografías están incluidas en el HTML dentro de la plantilla `licencias`.
 
-Para repetir las pruebas completas en navegador, compila el juego e instala Chromium para Playwright o indica la ruta de un ejecutable compatible en la variable de entorno `CHROMIUM`.
+Las pruebas de navegador aíslan la salida de audio en [quiet.mjs](tests/quiet.mjs) sin modificar las preferencias del juego ni las del dispositivo. Para repetirlas, compila el juego e instala Chromium para Playwright o indica la ruta de un ejecutable compatible en la variable de entorno `CHROMIUM`.
 
 ```sh
 npx playwright-core install chromium webkit
@@ -130,7 +136,7 @@ npm run test:screens
 npm run test:aurora
 ```
 
-- [dawn.ts](src/orbit/dawn.ts) anima la portada en ciclos de 24 segundos. Ajusta la cámara con puntos del modelo proyectados sobre la pantalla y respeta la opción de reducir movimiento del sistema. [raster.ts](src/orbit/raster.ts) proyecta la nave en Canvas 2D con un búfer de profundidad cuando falta WebGL. En ese caso omite las escoltas y los efectos de partículas de la portada.
+- [dawn.ts](src/orbit/dawn.ts) ajusta la cámara con puntos del modelo proyectados sobre la pantalla. La coreografía dura 24 segundos. El planeta y las capas de nubes siguen girando a velocidades diferentes y vuelven al mismo punto a los ocho minutos. La superficie se dibuja en un búfer independiente para reducir el coste gráfico. Sin WebGL, [sky2d.ts](src/orbit/sky2d.ts) y [raster.ts](src/orbit/raster.ts) conservan la rotación y la batalla con efectos simplificados.
 - [flight.ts](src/game/flight.ts) define los pilotos, la generación del reto y el registro de la ruta a diez muestras por segundo. El registro contiene posiciones y puntuaciones durante un máximo de 90 segundos y se guarda en `starfall.daily`.
 - [campaign.ts](src/game/campaign.ts) controla oleadas, armamento, colisiones y progresión. La simulación se actualiza a 120 pasos por segundo con acumulador y límite de recuperación. El objetivo es que la velocidad del juego se mantenga estable al cambiar de pantalla, siguiendo el enfoque de [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/).
 - [models.ts](src/game/models.ts) describe los volúmenes de los modelos en una cuadrícula de pigmentos y alturas. [painter.ts](src/game/painter.ts) genera las caras expuestas y agrupa cada familia mediante [InstancedMesh de Three.js](https://threejs.org/docs/pages/InstancedMesh.html). Un segundo sistema agrupa partículas, estrellas y disparos en una sola llamada de dibujo. Cuando WebGL 2 no está disponible, se conservan los controles y la simulación con un renderizador Canvas 2D.
@@ -138,12 +144,12 @@ npm run test:aurora
 - [scenery.ts](src/game/scenery.ts) combina siete paisajes en quince rutas. Las capas se desplazan según la distancia recorrida, con solapamiento en los bordes. El campo de estrellas se mueve más deprisa que los fondos.
 - [audio.ts](src/game/audio.ts) mezcla 20 originales generados con Sound, cuatro pistas instrumentales y 16 efectos. Solo decodifica la música del modo en uso y libera la pista anterior tras la transición. Incluye transiciones de música, panoramización estéreo, envolventes, filtrado de disparos, atenuación durante avisos y compresión del bus de salida. Los MP3 están en [src/assets/audio](src/assets/audio).
 - [catalog.ts](src/game/catalog.ts) reúne las estadísticas, los enemigos, los módulos, el hangar y las combinaciones.
-- [ARTE.md](ARTE.md) recoge el amanecer orbital, los tres retratos de la tripulación y los siete fondos del juego, junto con sus instrucciones de ImageGen. El título y los iconos usan SVG propios.
+- [ARTE.md](ARTE.md) recoge los mapas terrestres de NASA Earth Observatory, el amanecer orbital, los tres retratos de la tripulación y los siete fondos del juego, junto con sus instrucciones de ImageGen. El título y los iconos usan SVG propios.
 
 ## Referencias y verificación
 
 Para estudiar juegos de navegador hechos con Astra 6.3 y Three.js se consultaron [la selección de AgentPlugins](https://agentplugins.pro/ai-games/gpt-6-3-astra/threejs/) y [la demostración de Ryan Sael](https://threejsai.com/daily/ryan-sael-s-204kb-single-file-three/). El enfoque de generar geometría desde código y distribuir un único HTML permite jugar sin servidor.
 
-Las 37 pruebas de lógica cubren los motores, el salto, los rescates, el reto diario, la compatibilidad con partidas anteriores y la campaña con las seis combinaciones de arma y orientación, los puntos de control, el hiperespacio, las compras, los modelos, los jefes, los poderes y los contratos. La [repetición en Chromium](tests/replay.mjs) usa entradas de jugador y un reloj controlado. En la versión 4.0 llegó a la victoria en 17 minutos y 10 segundos simulados, con 9.683 enemigos, 9.181 bajas y un máximo observado de 18 llamadas de dibujo por instancias en un fotograma. La duración real depende de los combates y de los reintentos. La prueba no mide los fotogramas por segundo de un dispositivo físico.
+Las 41 pruebas de lógica cubren la rotación terrestre, los eclipses, los impactos de la portada, los motores, el salto, los rescates, el reto diario, la compatibilidad con partidas anteriores y la campaña con las seis combinaciones de arma y orientación, los puntos de control, el hiperespacio, las compras, los modelos, los jefes, los poderes y los contratos. La [repetición en Chromium](tests/replay.mjs) usa entradas de jugador y un reloj controlado. En la versión 4.0 llegó a la victoria en 17 minutos y 10 segundos simulados, con 9.683 enemigos, 9.181 bajas y un máximo observado de 18 llamadas de dibujo por instancias en un fotograma. La duración real depende de los combates y de los reintentos. La prueba no mide los fotogramas por segundo de un dispositivo físico.
 
 La [prueba de Aurora](tests/aurora.mjs) comprueba la cámara, la maniobra de salto, el rescate, un intento del reto diario, su repetición con la estela y la recuperación de la campaña. La [prueba táctil](tests/mobile.mjs) verifica el arrastre en dos ejes, la orientación y los controles en un móvil emulado. Las [pruebas de pantallas](tests/screens.mjs) comprueban guardado, tienda, mezclador, guía y desbloqueos en Chromium, WebKit y Chromium con WebGL desactivado.

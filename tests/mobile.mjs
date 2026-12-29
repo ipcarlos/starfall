@@ -1,3 +1,4 @@
+import { quietPage } from './quiet.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { pathToFileURL } from 'node:url'
@@ -5,10 +6,10 @@ import { resolve } from 'node:path'
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || undefined,
-  args: ['--enable-unsafe-swiftshader'],
+  args: ['--mute-audio', '--enable-unsafe-swiftshader'],
 })
 try {
-  const page = await browser.newPage({
+  const page = await quietPage(browser, {
     viewport: { width: 390, height: 844 },
     hasTouch: true,
     isMobile: true,

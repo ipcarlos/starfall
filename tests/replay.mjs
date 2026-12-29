@@ -1,3 +1,4 @@
+import { quietPage } from './quiet.mjs'
 /**
  * Deterministic end-to-end replay. Only mouse movements, keystrokes and clicks
  * enter the built game. No level skips, timing multipliers or test API in it.
@@ -14,12 +15,12 @@ const dir = '.studio/replay'
 mkdirSync(dir, { recursive: true })
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || undefined,
-  args: ['--enable-unsafe-swiftshader'],
+  args: ['--mute-audio', '--enable-unsafe-swiftshader'],
 })
 try {
   const w = 1120,
     h = 680
-  const page = await browser.newPage({ viewport: { width: w, height: h } })
+  const page = await quietPage(browser, { viewport: { width: w, height: h } })
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
   page.on('console', (msg) => {

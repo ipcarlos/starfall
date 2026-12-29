@@ -1,3 +1,7 @@
+import { Sky2D } from './sky2d.ts'
+import { Battle } from './battle.ts'
+import { Planet } from './planet.ts'
+import { CYCLE, orbitAt } from './sky.ts'
 import { RasterHull } from './raster.ts'
 import * as T from 'three'
 import { engines, interceptor, span } from './model.ts'
@@ -23,6 +27,7 @@ varying vec3 pos;
 varying float kind;
 uniform float time;
 uniform vec3 paint;
+uniform float eclipse;
 void main(){
  vec3 V=normalize(cameraPosition-pos);
  vec3 N=dot(n,V)<0.?-n:n;
@@ -48,6 +53,7 @@ void main(){
  float flash=sin(time*6.2831853/6.)*11.;
  float glint=1.-smoothstep(.0,.68,abs(pos.z+pos.x*.35-flash));
  lit+=vec3(.78,.93,1.)*glint*(kind>.5?.41:.10)*max(0.,N.y);
+ lit=mix(lit,lit*vec3(.38,.54,.79)+rim*vec3(.07,.28,.54),eclipse*.77);
  if(kind>1.5)lit=wc*1.35;
  gl_FragColor=vec4(lit,1.);
 }`
@@ -171,6 +177,9 @@ function dust() {
 }
 export class Flyby {
   private scene = new T.Scene()
+  private planet = new Planet(() => {
+    if (this.running && this.reduce.matches) this.animate(performance.now())
+  })
   private camera = new T.PerspectiveCamera(33, 1, 0.1, 140)
   private frame = 0
   private running = false
@@ -184,12 +193,17 @@ export class Flyby {
   private hero = new T.Group()
   private renderer?: T.WebGLRenderer
   private fallback?: RasterHull
+  private softwareSky?: Sky2D
   private surface = interceptor()
   private ink = new T.ShaderMaterial({
     vertexShader,
     fragmentShader,
     side: T.DoubleSide,
-    uniforms: { time: { value: 0 }, paint: { value: new T.Vector3(1, 0.24, 0.055) } },
+    uniforms: {
+      time: { value: 0 },
+      eclipse: { value: 0 },
+      paint: { value: new T.Vector3(1, 0.24, 0.055) },
+    },
   })
   private exhaust = trailMaterial()
   private plumes: T.Mesh[] = []
@@ -215,7 +229,7 @@ export class Flyby {
     [-2.63, 0.24, -0.52],
     [2.63, 0.24, -0.52],
   ]
-  private wingmen: T.Group[] = []
+  private battle: Battle
   private reduce = matchMedia('(prefers-reduced-motion: reduce)')
   private sky = document.getElementById('cover')!
   private minDelay = 1000 / 60
@@ -233,9 +247,10 @@ export class Flyby {
     if (gl) this.renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true })
     else {
       this.fallback = new RasterHull(canvas.getContext('2d')!, this.surface)
+      this.softwareSky = new Sky2D()
       this.minDelay = 1000 / 24
     }
-    this.scene.add(this.hero, this.drift)
+    this.scene.add(this.planet.mesh, this.hero, this.drift)
     this.hero.add(new T.Mesh(this.surface, this.ink))
     const geo = plasma(),
       map = hazeTexture()
@@ -275,12 +290,7 @@ export class Flyby {
       lamp.scale.setScalar(0.68)
       this.hero.add(lamp)
     }
-    for (let j = 0; j < 2; j++) {
-      const escort = this.hero.clone()
-      escort.scale.setScalar(j === 0 ? 0.31 : 0.21)
-      this.wingmen.push(escort)
-      this.scene.add(escort)
-    }
+    this.battle = new Battle(this.scene, this.surface, this.ink)
     this.hero.add(this.sparks)
     document.fonts.ready.then(() => {
       if (this.running) this.fitMenu()
@@ -325,6 +335,7 @@ export class Flyby {
   stop() {
     this.running = false
     cancelAnimationFrame(this.frame)
+    this.planet.release()
     this.renderer?.setSize(1, 1, false)
     this.width = 0
   }
@@ -358,7 +369,10 @@ export class Flyby {
         Math.round(innerHeight * this.pixels),
         false,
       )
-    else this.fallback?.resize(innerWidth, innerHeight)
+    else {
+      this.fallback?.resize(innerWidth, innerHeight)
+      this.softwareSky?.resize(innerWidth, innerHeight)
+    }
     this.drift.material.uniforms.ratio.value = this.width / this.height
   }
   // Keep the entire airframe inside the safe area, including at the peak of a turn.
@@ -409,8 +423,8 @@ export class Flyby {
     const dt = Math.max(0, Math.min(0.09, ms / 1000))
     const reduced = this.reduce.matches
     this.boost = Math.max(0, this.boost - dt * 0.96)
-    this.time = reduced ? 0 : (this.time + dt) % 24
-    const f = this.time / 24,
+    this.time = reduced ? 0 : (this.time + dt) % CYCLE
+    const f = (this.time % 24) / 24,
       t = f * tau
     this.closeup = reduced ? +this.cinema : T.MathUtils.damp(this.closeup, +this.cinema, 6, dt)
     this.bankTime = Math.max(0, this.bankTime - dt)
@@ -456,7 +470,20 @@ export class Flyby {
     c.updateMatrixWorld()
     this.frameShip()
     c.projectionMatrixInverse.copy(c.projectionMatrix).invert()
-    this.ink.uniforms.time.value = this.time
+    const orbit = orbitAt(this.time, c.aspect, this.closeup, this.px, this.py)
+    if (this.renderer)
+      this.planet.draw(
+        this.renderer,
+        orbit,
+        this.time,
+        c.aspect,
+        this.pixels * this.height,
+        this.closeup,
+        this.px,
+        this.py,
+      )
+    this.ink.uniforms.time.value = this.time % 24
+    this.ink.uniforms.eclipse.value = orbit.eclipse
     this.exhaust.uniforms.time.value = t * 9
     this.drift.material.uniforms.phase.value = f
     this.drift.material.uniforms.boost.value = kick
@@ -465,28 +492,19 @@ export class Flyby {
     this.sparks.material.uniforms.thrust.value = fire
     for (const p of this.plumes) p.scale.set(1, 1, 5.75 * fire)
     for (const p of this.lights) p.scale.setScalar(3.15 + 0.7 * fire)
-    for (let j = 0; j < 2; j++) {
-      const wing = this.wingmen[j]
-      const q = (f + 0.082 * j + 0.86) % 1
-      wing.visible = !reduced && q < 0.36
-      if (!wing.visible) continue
-      const a = q / 0.36
-      const fade = Math.min(1, a * 7, (1 - a) * 7)
-      wing.scale.setScalar((0.32 - a * 0.19) * fade * (this.portrait ? 0.66 : 1))
-      const depth = 35 + a * 13,
-        m = c.projectionMatrix.elements
-      const x = this.portrait ? 0.18 + a * 0.69 - j * 0.05 : 0.57 + a * 0.33 - j * 0.042
-      const y = (this.portrait ? 0.229 : 0.238) - a * 0.057 - j * 0.062 + Math.sin(q * 15) * 0.01
-      wing.position
-        .set(((x * 2 - 1 + m[8]) * depth) / m[0], ((1 - y * 2 + m[9]) * depth) / m[5], -depth)
-        .applyMatrix4(c.matrixWorld)
-      wing.rotation.set(-0.05, 0.035, 0.23 * Math.cos(q * 18 + j))
-      const tail = wing.children[1].children[0]
-      tail.scale.z = 6
-      wing.children[2].children[0].scale.z = 6
-      for (const i of [1, 2]) wing.children[i].children[1].scale.setScalar(3.9)
-    }
+    this.battle.update(this.time, this.width, this.height, this.closeup, c, reduced, !this.renderer)
     if (this.renderer) this.renderer.render(this.scene, c)
-    else this.fallback?.draw(this.hero, c, this.ink.uniforms.paint.value, fire)
+    else {
+      this.softwareSky?.draw(
+        this.planet,
+        orbit,
+        this.time,
+        this.width,
+        this.height,
+        this.closeup,
+        this.battle,
+      )
+      this.fallback?.draw(this.hero, c, this.ink.uniforms.paint.value, fire)
+    }
   }
 }

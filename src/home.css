@@ -15,6 +15,7 @@
   mask-image: none;
 }
 #flyby,
+#sky-cpu,
 #orbit-shadow {
   position: fixed;
   inset: 0;
@@ -29,7 +30,7 @@
   transition: opacity 0.45s;
 }
 body[data-view='game'] #orbit-shadow,
-body:not([data-view='menu']) :is(#flyby, #cinema, #view-hint) {
+body:not([data-view='menu']) :is(#flyby, #sky-cpu, #cinema, #view-hint) {
   display: none;
 }
 body[data-view='menu'] #controls {

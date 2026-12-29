@@ -1,8 +1,20 @@
-# Starfall 4 · Arte
+# Starfall 4.1 · Arte
 
-La portada combina un amanecer orbital de ImageGen con una nave 3D de Three.js. El [modelo](src/orbit/model.ts) define la geometría del fuselaje, las alas, la cabina y las dos toberas. La [escena](src/orbit/dawn.ts) controla el vuelo, los reflejos, las escoltas, las partículas y los chorros de plasma. El logotipo y los iconos son SVG propios.
+La [escena orbital](src/orbit/dawn.ts) se dibuja en Three.js. El [interceptor](src/orbit/model.ts) y los [invasores](src/orbit/raider.ts) son modelos originales. La [batalla](src/orbit/battle.ts) comparte el reloj de las maniobras con los disparos y las explosiones. El logotipo y los iconos son SVG propios.
 
-Las nueve imágenes originales de ImageGen se distribuyen en WebP. A continuación figuran sus instrucciones de generación.
+## La Tierra
+
+[El planeta](src/orbit/planet.ts) usa tres mapas globales de **NASA Earth Observatory**. Las copias locales están codificadas en WebP para poder jugar sin conexión. La rotación, la luz solar, el viento y los eclipses son efectos del juego. Las velocidades se han elegido para el arcade.
+
+| Textura local | Fuente |
+| --- | --- |
+| [Superficie](src/assets/orbit/earth.webp) | [Blue Marble Next Generation, julio de 2004, con topografía](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/). Reto Stöckli, NASA Earth Observatory. |
+| [Nubosidad](src/assets/orbit/clouds.webp) | [The Blue Marble, 2002](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/). Reto Stöckli y Robert Simmon, NASA Earth Observatory. |
+| [Luces nocturnas](src/assets/orbit/cities.webp) | [Black Marble, 2016, mapa en escala de grises](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/). NASA Earth Observatory. |
+
+## Fondos y retratos
+
+El amanecer ilustrado sirve de fondo para los paneles y durante la carga de la esfera terrestre. Las nueve imágenes originales de ImageGen se distribuyen en WebP. A continuación figuran sus instrucciones de generación.
 
 ## [Amanecer orbital](src/assets/amanecer.webp)
 

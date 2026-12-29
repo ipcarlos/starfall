@@ -1,3 +1,4 @@
+import { quietPage } from './quiet.mjs'
 import { chromium } from 'playwright-core'
 import { Campaign, fmt } from '../src/game/campaign.ts'
 import { readTrace } from '../src/game/flight.ts'
@@ -11,12 +12,12 @@ const dir = '.studio/aurora'
 mkdirSync(dir, { recursive: true })
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || undefined,
-  args: ['--enable-unsafe-swiftshader'],
+  args: ['--mute-audio', '--enable-unsafe-swiftshader'],
 })
 try {
   const w = 1120,
     h = 680
-  const page = await browser.newPage({ viewport: { width: w, height: h } })
+  const page = await quietPage(browser, { viewport: { width: w, height: h } })
   const errors = []
   page.setDefaultTimeout(5000)
   page.on('pageerror', (err) => errors.push(err.message))

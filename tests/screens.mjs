@@ -1,3 +1,4 @@
+import { quietPage } from './quiet.mjs'
 import { chromium, webkit } from 'playwright-core'
 import { Campaign } from '../src/game/campaign.ts'
 import { position, ready } from './pilot.mjs'
@@ -24,14 +25,21 @@ for (const [name, engine, settings] of [
   [
     'chromium',
     chromium,
-    { executablePath: process.env.CHROMIUM || undefined, args: ['--enable-unsafe-swiftshader'] },
+    {
+      executablePath: process.env.CHROMIUM || undefined,
+      args: ['--mute-audio', '--enable-unsafe-swiftshader'],
+    },
   ],
-  ['canvas', chromium, { executablePath: process.env.CHROMIUM || undefined, args: ['--disable-webgl'] }],
+  [
+    'canvas',
+    chromium,
+    { executablePath: process.env.CHROMIUM || undefined, args: ['--mute-audio', '--disable-webgl'] },
+  ],
 ]) {
   const browser = await engine.launch(settings)
   try {
     const portrait = name === 'chromium'
-    const page = await browser.newPage({
+    const page = await quietPage(browser, {
       viewport: portrait ? { width: 390, height: 844 } : { width: 1280, height: 800 },
     })
     const errors = []
